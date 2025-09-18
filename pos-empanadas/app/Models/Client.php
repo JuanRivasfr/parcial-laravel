@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Client extends Model {
+    use HasFactory;
+    protected $fillable = ['document_type','document_number','name','address','city','phone'];
+
+    public function sales() {
+        return $this->hasMany(Sale::class);
+    }
+}
+
